@@ -163,3 +163,8 @@ p+p{margin-top:16px}
   .form{padding:24px}
   .tier{padding:24px}
 }
+/* Connecticut rules cards */
+.ct-rules{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.ct-rule{border-top:2px solid var(--accent);padding-top:18px}
+.ct-rule .body-2{margin-top:10px}
+.ct-rule .src{margin-top:12px;font-size:13px;letter-spacing:.02em;color:var(--muted)}
