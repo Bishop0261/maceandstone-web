@@ -1,5 +1,20 @@
 // Mace and Stone — small progressive enhancements. The site works without this file.
 (function () {
+  // AI referrals (AEO tip 24): log visits that come from AI assistants as their own Umami
+  // event, "ai-referral", so they don't disappear inside "organic". Umami also keeps the raw referrer.
+  try {
+    var AI = [["chatgpt.com", "ChatGPT"], ["chat.openai.com", "ChatGPT"], ["perplexity.ai", "Perplexity"],
+              ["gemini.google.com", "Gemini"], ["copilot.microsoft.com", "Copilot"], ["claude.ai", "Claude"],
+              ["you.com", "You.com"], ["phind.com", "Phind"]];
+    var ref = (document.referrer || "").toLowerCase();
+    var utm = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase();
+    var hit = AI.filter(function (a) { return ref.indexOf(a[0]) !== -1 || utm.indexOf(a[0].split(".")[0]) !== -1; })[0];
+    if (hit) {
+      var send = function () { if (window.umami) window.umami.track("ai-referral", { source: hit[1], page: location.pathname }); };
+      if (window.umami) send(); else window.addEventListener("load", send);
+    }
+  } catch (err) { /* analytics must never break the page */ }
+
   // Industry tabs (home page pricing). Without JS, all three panels show one after another.
   document.querySelectorAll("[data-tabs]").forEach(function (root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
