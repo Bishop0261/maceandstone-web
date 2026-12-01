@@ -168,3 +168,10 @@ p+p{margin-top:16px}
 .ct-rule{border-top:2px solid var(--accent);padding-top:18px}
 .ct-rule .body-2{margin-top:10px}
 .ct-rule .src{margin-top:12px;font-size:13px;letter-spacing:.02em;color:var(--muted)}
+
+/* own measured scores (light) */
+.scores{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.scores>div{background:var(--white);padding:28px 24px}
+.scores .num{font-family:var(--serif);font-size:56px;line-height:1;color:var(--accent)}
+.scores .lbl{margin-top:12px;font-weight:600}
+.scores .txt{margin-top:6px;color:var(--ink-2);font-size:15px}

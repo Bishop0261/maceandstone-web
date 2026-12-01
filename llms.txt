@@ -41,5 +41,6 @@ Contact: hello@maceandstone.com. Book a 20-minute call: https://cal.com/maceands
 
 ## Notes
 - Statistics on the site are third-party research with sources; we don't guarantee specific business results.
+- Our own site, Google PageSpeed Insights mobile, December 1, 2026: Performance 100, Accessibility 100, Best practices 100, SEO 100.
 - Prices and details updated December 1, 2026.
 - [Privacy](https://maceandstone.com/privacy/)
